@@ -1,6 +1,12 @@
+import { getAllWorks } from "@/lib/works";
+import PortalProjects from "@/components/PortalProjects";
+
 export default function HomePage() {
+  const works = getAllWorks().slice(0, 4);
+
   return (
     <main>
+      {/* ── HERO ── */}
       <section
         id="hero"
         style={{
@@ -21,6 +27,9 @@ export default function HomePage() {
         <div className="hero-rule" />
         <div className="scroll-hint">Scroll</div>
       </section>
+
+      {/* ── PROJECTS ── */}
+      <PortalProjects works={works} />
     </main>
   );
 }
