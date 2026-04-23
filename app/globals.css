@@ -1,26 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --white:   #FFFFFF;
+  --black:   #0A0A0A;
+  --red:     #E8001D;
+  --blue:    #0033CC;
+  --yellow:  #FFD100;
+  --display: 'Barlow Condensed', sans-serif;
+  --mono:    'IBM Plex Mono', monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background: var(--white);
+  color: var(--black);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--mono);
+  background: var(--white);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--white); }
+::-webkit-scrollbar-thumb { background: var(--black); border-radius: 2px; }
+
+::selection { background: var(--red); color: var(--white); }
+
+/* ── Custom cursor ── */
+#cursor {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  background: var(--red);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, background 0.2s;
+  mix-blend-mode: multiply;
+}
+body:has(a:hover) #cursor,
+body:has(button:hover) #cursor {
+  transform: translate(-50%, -50%) scale(3);
+  background: var(--yellow);
+}
+
+/* ── Nav links ── */
+.nav-link {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--black);
+  opacity: 0.5;
+  transition: opacity 0.2s, color 0.2s;
+}
+.nav-link:hover { opacity: 1; color: var(--red); }
+
+/* ── Hero ── */
+.hero-name {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(140px, 22vw, 320px);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--black);
+  padding: 0 0 0 40px;
+  transform: translateX(-80px);
+  opacity: 0;
+  animation: slam-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+  user-select: none;
+}
+.hero-name span { color: var(--red); }
+
+.hero-statement {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--black);
+  opacity: 0;
+  padding: 0 0 48px 44px;
+  animation: fade-up 0.6s ease 0.9s forwards;
+}
+
+.hero-rule {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: rule-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.4s forwards;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--black);
+  opacity: 0;
+  animation: fade-up 0.5s ease 1.8s forwards;
+}
+.scroll-hint::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 28px;
+  background: var(--black);
+  margin: 8px auto 0;
+  animation: line-pulse 1.5s ease infinite 2.2s;
+}
+
+@keyframes slam-in {
+  from { transform: translateX(-80px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+@keyframes fade-up {
+  from { transform: translateY(12px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+@keyframes rule-in {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes line-pulse {
+  0%, 100% { opacity: 1;   transform: scaleY(1);   }
+  50%       { opacity: 0.3; transform: scaleY(0.6); }
 }
