@@ -16,6 +16,13 @@ const THEME_FG: Record<string, string> = {
   black:  "#FFFFFF",
 };
 
+function hexToRgba(hex: string, alpha: number): string {
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
 export default function PortalProjects({ works }: { works: Work[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -35,7 +42,8 @@ export default function PortalProjects({ works }: { works: Work[] }) {
             progress < 0.5
               ? 2 * progress * progress
               : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-          inner.style.clipPath = `inset(${45 * (1 - t)}% ${38 * (1 - t)}% round ${8 * (1 - t)}px)`;
+          const r = t < 0.05 ? 0 : 8 * (1 - t);
+          inner.style.clipPath = `inset(${45 * (1 - t)}% ${38 * (1 - t)}% round ${r}px)`;
           inner.style.transform = `scale(${0.92 + 0.08 * t})`;
         });
     }
@@ -75,9 +83,9 @@ export default function PortalProjects({ works }: { works: Work[] }) {
                   flexDirection: "column",
                   justifyContent: "space-between",
                   padding: "80px 40px 48px",
-                  clipPath: "inset(45% 38% round 8px)",
+                  clipPath: "inset(45% 50% 0% 50%)",
                   willChange: "clip-path, transform",
-                  background: bg,
+                  background: hexToRgba(bg, 0.65),
                   color: fg,
                 }}
               >
