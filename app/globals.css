@@ -20,7 +20,7 @@
 
 html {
   scroll-behavior: smooth;
-  background: var(--white);
+  background: #0d1117;
   color: var(--black);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -28,14 +28,14 @@ html {
 
 body {
   font-family: var(--mono);
-  background: var(--white);
+  background: #0d1117;
   overflow-x: hidden;
   cursor: none;
 }
 
 ::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--white); }
-::-webkit-scrollbar-thumb { background: var(--black); border-radius: 2px; }
+::-webkit-scrollbar-track { background: #0d1117; }
+::-webkit-scrollbar-thumb { background: #444; border-radius: 2px; }
 
 ::selection { background: var(--red); color: var(--white); }
 
@@ -66,7 +66,7 @@ body:has(button:hover) #cursor {
   letter-spacing: 0.15em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--black);
+  color: var(--white);
   opacity: 0.5;
   transition: opacity 0.2s, color 0.2s;
 }
@@ -80,7 +80,7 @@ body:has(button:hover) #cursor {
   line-height: 0.85;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: var(--black);
+  color: var(--white);
   padding: 0 0 0 40px;
   transform: translateX(-80px);
   opacity: 0;
@@ -94,7 +94,7 @@ body:has(button:hover) #cursor {
   font-size: 12px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--black);
+  color: var(--white);
   opacity: 0;
   padding: 0 0 48px 44px;
   animation: fade-up 0.6s ease 0.9s forwards;
@@ -121,7 +121,7 @@ body:has(button:hover) #cursor {
   font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--black);
+  color: var(--white);
   opacity: 0;
   animation: fade-up 0.5s ease 1.8s forwards;
 }
@@ -130,7 +130,7 @@ body:has(button:hover) #cursor {
   display: block;
   width: 1px;
   height: 28px;
-  background: var(--black);
+  background: var(--white);
   margin: 8px auto 0;
   animation: line-pulse 1.5s ease infinite 2.2s;
 }
