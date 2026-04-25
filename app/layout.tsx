@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import CustomCursor from "@/components/CustomCursor";
+import DiоramaCanvas from "@/components/DiоramaCanvas";
 
 export const metadata: Metadata = {
   title: "UFO — Inventor",
@@ -16,6 +17,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full">
       <body className="min-h-full">
+        <DiоramaCanvas />
         <CustomCursor />
         <Navigation />
         {children}
