@@ -42,8 +42,8 @@ export default function PortalProjects({ works }: { works: Work[] }) {
             progress < 0.5
               ? 2 * progress * progress
               : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-          const r = t < 0.05 ? 0 : 8 * (1 - t);
-          inner.style.clipPath = `inset(${45 * (1 - t)}% ${38 * (1 - t)}% round ${r}px)`;
+          const r = t < 0.05 ? 0 : 6 * (1 - t);
+          inner.style.clipPath = `inset(${100 * (1 - t)}% ${42 * (1 - t)}% 0% ${42 * (1 - t)}% round ${r}px)`;
           inner.style.transform = `scale(${0.92 + 0.08 * t})`;
         });
     }
@@ -83,7 +83,7 @@ export default function PortalProjects({ works }: { works: Work[] }) {
                   flexDirection: "column",
                   justifyContent: "space-between",
                   padding: "80px 40px 48px",
-                  clipPath: "inset(45% 50% 0% 50%)",
+                  clipPath: "inset(100% 50% 0% 50%)",
                   willChange: "clip-path, transform",
                   background: hexToRgba(bg, 0.65),
                   color: fg,
