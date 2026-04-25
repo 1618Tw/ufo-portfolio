@@ -18,9 +18,11 @@ function Diorama() {
     scene.position.set(-center.x, -center.y, -center.z);
     // Scale so model height = 38% of the visible world height at z=0
     // Camera: fov=45, z=5 → visibleHeight = 2 * tan(22.5°) * 5 ≈ 4.14 units
-    const visH = 2 * Math.tan((45 / 2) * (Math.PI / 180)) * 5;
-    const scale = (visH * 0.38) / size.y;
-    groupRef.current?.scale.setScalar(scale);
+    if (size.y > 0) {
+      const visH = 2 * Math.tan((45 / 2) * (Math.PI / 180)) * 5;
+      const scale = (visH * 0.38) / size.y;
+      groupRef.current?.scale.setScalar(scale);
+    }
   }, [scene]);
 
   useEffect(() => {
