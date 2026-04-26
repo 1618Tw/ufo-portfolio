@@ -5,7 +5,7 @@ export default function HomePage() {
   const works = getAllWorks().slice(0, 4);
 
   return (
-    <main>
+    <main style={{ position: "relative", zIndex: 1 }}>
       {/* ── HERO ── */}
       <section
         id="hero"
@@ -13,7 +13,7 @@ export default function HomePage() {
           position: "relative",
           width: "100vw",
           height: "100vh",
-          background: "var(--white)",
+          background: "transparent",
           display: "flex",
           flexDirection: "column",
           justifyContent: "flex-end",

@@ -28,7 +28,7 @@ export default function Navigation() {
         justifyContent: "space-between",
         alignItems: "flex-start",
         padding: "28px 40px",
-        mixBlendMode: "multiply",
+        mixBlendMode: "normal",
         pointerEvents: "none",
       }}
     >
@@ -37,7 +37,7 @@ export default function Navigation() {
           fontFamily: "var(--mono)",
           fontSize: "11px",
           letterSpacing: "0.12em",
-          color: "var(--black)",
+          color: "var(--white)",
           opacity: 0.5,
         }}
       >
