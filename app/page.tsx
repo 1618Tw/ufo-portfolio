@@ -5,7 +5,7 @@ export default function HomePage() {
   const works = getAllWorks().slice(0, 4);
 
   return (
-    <main>
+    <main style={{ position: "relative", zIndex: 1 }}>
       {/* ── HERO ── */}
       <section
         id="hero"

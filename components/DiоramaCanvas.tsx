@@ -14,14 +14,13 @@ function Diorama() {
     const box = new THREE.Box3().setFromObject(scene);
     const center = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3());
-    // Center model at world origin
-    scene.position.set(-center.x, -center.y, -center.z);
-    // Scale so model height = 38% of the visible world height at z=0
-    // Camera: fov=45, z=5 → visibleHeight = 2 * tan(22.5°) * 5 ≈ 4.14 units
-    if (size.y > 0) {
+    // Center and scale via the group, not the scene, so the cached scene stays pristine
+    if (size.y > 0 && groupRef.current) {
+      groupRef.current.position.set(-center.x, -center.y, -center.z);
+      // Scale so model height = 38% of the visible world height at z=0
+      // Camera: fov=45, z=5 → visibleHeight = 2 * tan(22.5°) * 5 ≈ 4.14 units
       const visH = 2 * Math.tan((45 / 2) * (Math.PI / 180)) * 5;
-      const scale = (visH * 0.38) / size.y;
-      groupRef.current?.scale.setScalar(scale);
+      groupRef.current.scale.setScalar((visH * 0.38) / size.y);
     }
   }, [scene]);
 
@@ -31,6 +30,7 @@ function Diorama() {
       rotY.current = max > 0 ? (window.scrollY / max) * Math.PI * 2 : 0;
     }
     window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll(); // sync initial scroll position (e.g. browser scroll restoration)
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
